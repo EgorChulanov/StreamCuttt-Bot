@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <title>Монтажная | Контент-завод</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./app.js" defer></script>
+  <script src="./render.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="top">
+      <div class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Контент-завод</div>
+      <span class="local">Локальный прототип</span>
+    </div>
+  </header>
+  <main>
+    <h1>Монтажная</h1>
+    <p id="notice" class="notice" role="status" hidden></p>
+    <div class="workspace">
+      <section class="review" aria-labelledby="review-title">
+        <div class="card-bar">
+          <h2 id="review-title">Проверка ролика</h2>
+          <span id="decision" class="pill" role="status">На проверке</span>
+        </div>
+        <div class="monitor">
+          <video id="clip" controls playsinline preload="metadata" src="./sample.mp4" poster="./poster.jpg" aria-label="Ночной заезд, демонстрационный ролик"></video>
+        </div>
+        <p id="video-error" class="video-error" role="status" hidden>Не удалось открыть видео. Файл sample.mp4 должен лежать рядом с кабинетом.</p>
+        <div class="review-details">
+          <div class="clip-meta">
+            <h3>Ночной заезд</h3>
+            <span id="clip-spec" class="spec">MP4 / 9:16</span>
+          </div>
+          <p class="clip-caption">Демонстрационная запись аркадной гонки.</p>
+          <div class="actions" role="group" aria-label="Решение по ролику">
+            <button id="approve" class="primary" type="button" aria-pressed="false">Одобрить</button>
+            <button id="decline" class="secondary" type="button" aria-pressed="false">Отклонить</button>
+          </div>
+        </div>
+      </section>
+      <div class="rail">
+        <section class="daily" aria-labelledby="daily-title">
+          <div class="queue-heading"><h2 id="daily-title">Сегодня</h2><time id="daily-date"></time></div>
+          <dl>
+            <div><dt>Добавлено заявок</dt><dd id="daily-sources">0</dd></div>
+            <div><dt>Смонтировано</dt><dd id="daily-renders">0</dd></div>
+            <div><dt>Проверено</dt><dd id="daily-reviews">0</dd></div>
+          </dl>
+          <p class="daily-note">Сводка по вашим материалам. Деморолик исключён.</p>
+        </section>
+        <section class="source-card" aria-labelledby="source-title">
+          <h2 id="source-title">Добавить стрим</h2>
+          <form id="source-form">
+            <label for="source">Ссылка или описание</label>
+            <textarea id="source" name="source" rows="3" maxlength="2000" required placeholder="Вставь ссылку на запись или опиши момент"></textarea>
+            <button type="submit" class="primary">Добавить в очередь</button>
+          </form>
+        </section>
+        <section class="render-card" aria-labelledby="render-title">
+          <h2 id="render-title">Смонтировать фрагмент</h2>
+          <p id="render-help" class="queue-hint">Обработка видео доступна на компьютере с запущенным сервером проекта.</p>
+          <details id="server-guide" hidden>
+            <summary>Как включить монтаж</summary>
+            <p>В корне репозитория нужно выполнить <code>python3 server.py</code>, затем открыть <a href="http://127.0.0.1:8766/">локальный кабинет</a>.</p>
+          </details>
+          <form id="render-form" hidden>
+            <label for="footage">Видео с компьютера</label>
+            <input id="footage" type="file" accept="video/*,.mkv,.mov,.webm,.mp4" required>
+            <div class="time-fields">
+              <div><label for="start">Начало, с</label><input id="start" type="number" min="0" value="0" step="any" required></div>
+              <div><label for="end">Конец, с</label><input id="end" type="number" min="0" step="any" required placeholder="5"></div>
+            </div>
+            <button id="render-button" type="submit" class="primary">Смонтировать</button>
+          </form>
+          <p id="render-status" role="status" hidden></p>
+          <div id="render-output" hidden>
+            <div class="queue-heading"><h3>Готовый фрагмент</h3><span id="render-decision" class="pill" role="status">На проверке</span></div>
+            <video id="result-video" controls playsinline preload="metadata" aria-label="Смонтированный фрагмент"></video>
+            <a id="download-clip" download="clip.mp4">Скачать MP4</a>
+            <div class="actions" role="group" aria-label="Решение по смонтированному фрагменту">
+              <button id="result-approve" type="button" class="primary" aria-pressed="false">Одобрить</button>
+              <button id="result-decline" type="button" class="secondary" aria-pressed="false">Отклонить</button>
+            </div>
+            <p class="daily-note">Видео доступно до перезагрузки страницы. Решение сохранится в этом браузере.</p>
+          </div>
+        </section>
+        <section class="queue-card" aria-labelledby="queue-title">
+          <div class="queue-heading"><h2 id="queue-title">Очередь источников</h2><span id="count" class="count">0</span></div>
+          <p class="queue-hint">Заявки хранятся в этом браузере. Автоматический монтаж пока не подключён.</p>
+          <p class="empty" id="empty">В очереди пока пусто.</p>
+          <ul id="queue"></ul>
+          <p id="queue-status" class="sr-only" role="status"></p>
+        </section>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,22 @@
+name: StreamCut checks
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Test editing and worker
+        run: python3 -m unittest auto.test_archive auto.test_discovery auto.test_editor auto.test_storyboard worker.test_service
+      - name: Test cloud service
+        run: node --test cloud/service.test.mjs
+      - name: Build Telegram studio
+        working-directory: cloud
+        run: node build.mjs

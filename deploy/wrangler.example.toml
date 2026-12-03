@@ -1,0 +1,8 @@
+name = "streamcut-studio"
+main = "../cloud/dist/server/index.js"
+compatibility_date = "2025-10-01"
+workers_dev = true
+
+[[r2_buckets]]
+binding = "BUCKET"
+bucket_name = "streamcut-private-media"

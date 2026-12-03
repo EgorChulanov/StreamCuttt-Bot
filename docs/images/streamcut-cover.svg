@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="420" viewBox="0 0 1280 420" role="img" aria-labelledby="title description">
+  <title id="title">StreamCut</title>
+  <desc id="description">Из длинного эфира в вертикальный ролик с русской озвучкой. Три кадра, собранные на монтажной дорожке.</desc>
+  <defs>
+    <linearGradient id="background" x2="1" y2=".6" gradientUnits="objectBoundingBox">
+      <stop stop-color="#132332"/><stop offset=".58" stop-color="#10202e"/><stop offset="1" stop-color="#23263c"/>
+    </linearGradient>
+    <radialGradient id="halo">
+      <stop stop-color="#6198b1" stop-opacity=".22"/><stop offset="1" stop-color="#6198b1" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sky" x2=".75" y2="1">
+      <stop stop-color="#223c5d"/><stop offset=".45" stop-color="#5a96aa"/><stop offset=".72" stop-color="#e0bdae"/><stop offset="1" stop-color="#7c94a9"/>
+    </linearGradient>
+    <linearGradient id="card" x2=".1" y2="1">
+      <stop stop-color="#b9e9fa" stop-opacity=".25"/><stop offset="1" stop-color="#527692" stop-opacity=".16"/>
+    </linearGradient>
+    <linearGradient id="audio" x2="1" y2="0">
+      <stop stop-color="#7ccbb8"/><stop offset="1" stop-color="#4f967d"/>
+    </linearGradient>
+    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1" fill="#b5daf2" opacity=".14"/>
+    </pattern>
+    <clipPath id="frame"><rect width="114" height="170" rx="8"/></clipPath>
+    <clipPath id="cover"><rect width="1280" height="420" rx="22"/></clipPath>
+    <!-- A continuous original landscape sampled by the three portrait frames. -->
+    <g id="landscape">
+      <rect x="0" y="0" width="535" height="170" fill="url(#sky)"/>
+      <circle cx="267" cy="61" r="20" fill="#f3d9b8"/>
+      <path d="M0 123 31 101 73 110 112 83 145 99 179 82 202 90 231 75 252 92 288 74 317 91 333 85 362 99 384 81 410 98 437 92 469 111 500 89 535 101V170H0Z" fill="#5b7d91"/>
+      <path d="m0 132 61-20 47 12 39-5 37 8 40-12 38 6 36-9 49 15 40-11 38 9 44-14 66 8v51H0z" fill="#345369"/>
+      <path d="M0 147q40-15 76-5t84-3 109 1 101-3 83 2 82-2v33H0z" fill="#21394b"/>
+      <path d="M0 160q75-7 130-4t105-2 119-1 116-2 65 0v19H0z" fill="#162a3b"/>
+      <g fill="#283f51">
+        <path d="m103 135 3-33h2l-1 33zM107 104q-12-10-19-2 11-2 18 5-15-5-21 1 12-1 21 1-9 2-12 9 7-5 14-9 6 2 12 8-2-9-11-12 10 1 17 7-4-10-17-10 2-7 11-10-11-2-14 11z"/>
+        <path d="m382 143 1-48h2l2 48zm2-49q-8-12-19-7 11 1 18 10-10-8-20-4 9 1 19 7-12-2-16 7 11-7 18-7 2 5 1 12 5-6 2-12 10 3 19 12-3-12-18-15 11-1 21 4-7-10-23-8 7-6 16-6-9-6-19 7z"/>
+      </g>
+      <path d="m23 47 42-4m-10 7 25-2m119 21 31-4m70-28 48-5m-24 10 15-2m77 17 38-2" stroke="#dacfd4" opacity=".66" stroke-linecap="round" fill="none"/>
+    </g>
+    <path id="wave" d="M0 0h3l2-4 3 11 3-13 4 14 2-9 3 1 3-4 4 9 4-4h3l4-16 3 26 3-19 3 12 3-5 3 2 3-4 4 9 4-9 4 10 3-7h4l3-9 3 13 3-5h5"/>
+  </defs>
+  <g clip-path="url(#cover)">
+    <rect width="1280" height="420" fill="url(#background)"/>
+    <ellipse cx="966" cy="170" rx="390" ry="265" fill="url(#halo)"/>
+    <rect x="634" width="646" height="420" fill="url(#grid)"/>
+    <g transform="translate(67 75)" fill="#b3e8fa">
+      <rect width="8" height="17" y="3" rx="3"/><rect x="12" width="8" height="23" rx="3"/><rect x="24" y="6" width="8" height="12" rx="3"/>
+    </g>
+    <g font-family="Arial, Helvetica, sans-serif">
+      <text x="113" y="93" fill="#bdd5e4" font-size="16" font-weight="600" letter-spacing="2.4">МОНТАЖНАЯ СТУДИЯ</text>
+      <text x="62" y="201" fill="#f0f7fc" font-size="88" font-weight="700" letter-spacing="-5.5">Stream</text>
+      <text x="326" y="201" fill="#a9e4f5" font-size="88" font-weight="700" letter-spacing="-5.5">Cut</text>
+      <text x="68" y="258" fill="#e1edf4" font-size="28">Из длинного эфира в короткий ролик</text>
+      <text x="68" y="297" fill="#e1edf4" font-size="28">с русской озвучкой и субтитрами.</text>
+    </g>
+    <!-- Three selected scenes and a playhead, seen on the same timeline. -->
+    <g>
+      <g transform="translate(754 91) rotate(-8 63 90)">
+        <rect x="-7" y="-7" width="128" height="184" rx="14" fill="url(#card)" stroke="#7695a7"/>
+        <g clip-path="url(#frame)"><use href="#landscape" transform="translate(-65)"/></g>
+      </g>
+      <g transform="translate(1015 86) rotate(8 63 90)">
+        <rect x="-7" y="-7" width="128" height="184" rx="14" fill="url(#card)" stroke="#7695a7"/>
+        <g clip-path="url(#frame)"><use href="#landscape" transform="translate(-314)"/></g>
+      </g>
+      <g transform="translate(880 64)">
+        <rect x="-7" y="-7" width="146" height="213" rx="16" fill="#243c50" stroke="#bce5ef" stroke-width="1.5"/>
+        <g transform="scale(1.158)"><g clip-path="url(#frame)"><use href="#landscape" transform="translate(-195)"/></g></g>
+        <path d="M10 24V11h13m86 0h13v13m0 149v13h-13m-86 0H10v-13" stroke="#fff9e9" stroke-width="1.6" fill="none" stroke-opacity=".85"/>
+      </g>
+      <g transform="translate(723 296)">
+        <path d="M0 0h438" stroke="#516a7b"/>
+        <path d="M0 0v7m24-7v4m24-4v4m24-4v4m24-4v7m24-7v4m24-4v4m24-4v4m24-4v7m24-7v4m24-4v4m24-4v4m24-4v7m24-7v4m24-4v4m24-4v4m24-4v7m24-7v4m24-4v4" stroke="#678294"/>
+        <rect y="15" width="115" height="21" rx="4" fill="#456779"/>
+        <rect x="119" y="15" width="153" height="21" rx="4" fill="#9fcdda"/>
+        <rect x="276" y="15" width="162" height="21" rx="4" fill="#626982"/>
+        <path d="M6 20v11m102-11v11m17-11v11m140-11v11m17-11v11m148-11v11" stroke="#e1f4fb" stroke-opacity=".85" stroke-width="2"/>
+        <rect y="41" width="438" height="26" rx="4" fill="#629e89" fill-opacity=".16" stroke="#4b716c"/>
+        <g transform="translate(7 53) scale(.99 .58)" fill="none" stroke="url(#audio)" stroke-width="1.8" stroke-linejoin="round"><use href="#wave"/><use href="#wave" x="85"/><use href="#wave" x="170"/><use href="#wave" x="255"/><use href="#wave" x="340"/></g>
+        <path d="M221-9v83" stroke="#f4d0a6" stroke-width="2"/><path d="M215-12h12v5l-6 7-6-7z" fill="#f4d0a6"/>
+      </g>
+    </g>
+    <rect x=".5" y=".5" width="1279" height="419" rx="22" fill="none" stroke="#53667a" stroke-opacity=".55"/>
+  </g>
+</svg>
